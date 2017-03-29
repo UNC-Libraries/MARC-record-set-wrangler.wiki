@@ -1,0 +1,5 @@
+This documentation is a work in progress... 
+
+* Environment/setup - mainly relevant when you are getting set up to use this the first time
+* Options/configuration - you'll need to set up your configuration before you use this the first time. You can always tweak them or add more later --- that's where the power of the tool lies
+* Using the script(s) - once you have everything set up, this is how you use the thing
