@@ -72,7 +72,9 @@ An example of a simple boolean pattern in the institution config above is:
 
       use id affix: false
 
-The same boolean option, set in a more specific config, will override higher level config. The following specifies that we do want to use id affix for this particular workflow: 
+A boolean option's values can only be: true or false. Also, notice that these terms are not in quotes.
+
+A boolean option set in a more specific config will override the same boolean option set in a higher level config. The following specifies that we do want to use id affix for this particular workflow: 
 
     workflows:
       My first workflow:
@@ -82,12 +84,65 @@ A boolean option set in a workflow config will override the same option set in t
 
 A boolean option in a collection config will override the same option set in the institution config or the workflow config it is being used with. 
 
+## Simple values
+Simple value options look a lot like boolean options, BUT:
+- their value can be anything, not just true or false
+- their values need to be in quotes (single or double)
+
+With one important exception, simple options combine like boolean options: the simple option value from a more specific config will be used. 
+
+    ---
+    institution: 
+      main id: '001'
+      merge id: '019a'
+    workflows:
+      New recs only:
+        merge id: '035z'
+      New + changed journal recs:
+        merge id: '019a'
+    collections:
+      these ebooks:
+        merge id: '019a'
+      those journals:
+        #merge id: '022a'
+
+(Yes this example is nonsense. I can't imagine anyone needing these settings in real life, ever.) 
+
+- If we use the 'New recs only' workflow on 'these ebooks', merge id will be: '019a' (collection overrides workflow overrides institution)
+- If we use the 'New recs only' workflow on 'those journals', merge id will be: '035z' (collection option is commented out! workflow overrides institution)
+- If we use the 'New + changed journal' workflow on 'these ebooks', merge id will be: '019a' (collection overrides workflow overrides institution, and they're all the same anyway)
+- If we use the 'New + changed journal' workflow on 'those journals', merge id will be: '019a' (collection overrides workflow overrides institution, but collection's merge id option is commented out)
+
+## The important simple value exception: id affix value
+As mentioned above, there is ONE simple value option that behaves differently. It is: id affix value
+
+id affix value combines as follows: each more specific config's id affix value is appended to the value set by the broader config(s). 
+
+    ---
+    institution: 
+      main id: '001'
+    workflows:
+      WCM full set:
+        id affix value: 'wcm'
+      SPR new recs:
+        #id affix value: ''
+    collections:
+      springerlink:
+        id affix value: 'spr'
+      rsc:
+        id affix value: 'rsc'
+
+- If we use the 'WCM full set' workflow on 'springerlink' collection, the id affix value will be: 'wcmspr' (collection value appended to workflow value)
+  - If we set "id affix value: 'unc'" in our institution config, we'd get: 'uncwcmspr'
+- If we use the 'SPR new recs' workflow on 'springerlink' collection, the id affix value will be: 'spr' (collection value only because workflow value is commented out and there is no institution value)
+- If we use the 'WCM full set' workflow on 'rsc' collection, the id affix value will be: 'wcmrsc' (collection value appended to workflow value)
+
 ## Option pattern: Lists
 Lists start after a colon(:) and each item in a list is on a new line starting with a hyphen(-). 
 
 In the institution config above, 'cat lang' and 'warning flag spec' are both lists. Each of them is a list of one item. ('Subfields', underneath 'warning flag spec' is a list of two items).
 
-When a list option is specified at multiple levels, the list items from the more specific config is added to the list from the broader config. 
+When a list option is specified at multiple levels, the list item(s) from the more specific config is added to the list from the broader config. 
 
 For example, we could say the following in addition to our institution spec above: 
 
