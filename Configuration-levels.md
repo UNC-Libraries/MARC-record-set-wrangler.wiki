@@ -63,4 +63,7 @@ We start with the options in your institution config.
         ' ': 'AC'
         '1': 'AC'
         'I': 'AC'
+      use id affix: true
+
+There are several different patterns of how these options are specified. How options at different config levels interact with each other depends on which pattern that option follows. 
 
