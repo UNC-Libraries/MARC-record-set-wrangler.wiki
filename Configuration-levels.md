@@ -34,10 +34,33 @@ When the script runs, you tell it what workflow and what collection configs to u
 # But how are the configs combined when the script runs? 
 We start with the options in your institution config. 
 
-`institution: 
-  main id: '001'
-  merge id: '019'
-  cat lang:
-    - 'eng'
-`
+    ---
+    institution: 
+      main id: '001'
+      merge id: '019'
+      cat lang:
+        - 'eng'
+      warning flag spec:
+        - tag: '999'
+          i1: '6'
+          i2: '6'
+          subfields:
+            - delimiter: 'a'
+              value: 'WARNING'
+            - delimter: 'b'
+              value: '[WARNINGTEXT]'
+      elvl AC map:
+        '2': 'noAC'
+        '3': 'noAC'
+        '4': 'noAC'
+        '5': 'noAC'
+        '7': 'noAC'
+        '8': 'noAC'
+        'K': 'noAC'
+        'L': 'noAC'
+        'M': 'noAC'
+        'J': 'noAC'
+        ' ': 'AC'
+        '1': 'AC'
+        'I': 'AC'
 
