@@ -10,14 +10,17 @@ You can set options at three levels in your config:
 * Collection
 
 .Why the different levels? 
+
 The intent was to allow this tool to be as flexible as possible, and to be able to use it to do different things without having to completely reset all your options every time. 
 
 The basic idea behind the configuration levels is: 
+
 * There are some options that are probably going to always be the same at your library. Examples include whether you can overlay records on a "merged record" point (019$a or 035$z), or what MARC fields qualify for being put under authority control in your system. These are your **institution** configs. 
 * There are some general kinds of workflows that apply to multiple collections. You may need to split incoming MARC into separate files based on whether the records are going to overlay existing records in your system. The options to make this happen make sense as **workflow** options, since this might be useful for lots of collections.
 * We often have collection-specific requirements. Examples include: adding a field with the collection name, or a collection-specific prefix or suffix added to the record ID(s). Configure these as **collection** options. 
 
 .When you run the script: 
+
 * Your institution options are always used
 * All your workflow configs are listed and you pick which one you want to use
 * All your collection configs are listed and you pick which one to use
