@@ -98,6 +98,7 @@ A boolean option in a collection config will override the same option set in the
 
 === Simple values
 Simple value options look a lot like boolean options, BUT:
+
 * their value can be anything, not just true or false
 * their values need to be in quotes (single or double)
 
@@ -123,10 +124,16 @@ collections:
 
 NOTE: Yes this example is nonsense. I can't imagine anyone needing these settings in real life, ever.
 
-* If we use the 'New recs only' workflow on 'these ebooks', merge id will be: '019a' (collection overrides workflow overrides institution)
-* If we use the 'New recs only' workflow on 'those journals', merge id will be: '035z' (collection option is commented out! workflow overrides institution)
-* If we use the 'New + changed journal' workflow on 'these ebooks', merge id will be: '019a' (collection overrides workflow overrides institution, and they're all the same anyway)
-* If we use the 'New + changed journal' workflow on 'those journals', merge id will be: '019a' (collection overrides workflow overrides institution, but collection's merge id option is commented out)
+.Specification combination: simple value: example: merge id 
+[format="csv"]
+[options="header"]
+|====================================================================================================================
+|workflow spec,Collection spec,Result,Note/explanation
+|New recs only,these ebooks,019a,Collection overrides workflow overrides institution
+|New recs only,those journals,035z,Collection option is commented out! Workflow overrides institution
+|New + changed journal,these ebooks,019a,"Collection overrides workflow overrides institution, and they're all the same anyway"
+|New + changed journal,those journals,019a,"Collection overrides workflow overrides institution, but collection's merge id option is commented out"
+|====================================================================================================================
 
 === The important simple value exception: id affix value
 As mentioned above, there is ONE simple value option that behaves differently. It is: id affix value
