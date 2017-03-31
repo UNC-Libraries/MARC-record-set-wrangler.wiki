@@ -63,7 +63,51 @@ We start with the options in your institution config.
         ' ': 'AC'
         '1': 'AC'
         'I': 'AC'
-      use id affix: true
+      use id affix: false
 
 There are several different patterns of how these options are specified. How options at different config levels interact with each other depends on which pattern that option follows. 
 
+## Option pattern: simple booleans
+An example of a simple boolean pattern in the institution config above is: 
+
+      use id affix: false
+
+The same boolean option, set in a more specific config, will override higher level config. The following specifies that we do want to use id affix for this particular workflow: 
+
+    workflows:
+      My first workflow:
+        use id affix: true
+
+A boolean option set in a workflow config will override the same option set in the institution config. 
+
+A boolean option in a collection config will override the same option set in the institution config or the workflow config it is being used with. 
+
+## Option pattern: Lists
+Lists start after a colon(:) and each item in a list is on a new line starting with a hyphen(-). 
+
+In the institution config above, 'cat lang' and 'warning flag spec' are both lists. Each of them is a list of one item. ('Subfields', underneath 'warning flag spec' is a list of two items).
+
+When a list option is specified at multiple levels, the list items from the more specific config is added to the list from the broader config. 
+
+For example, we could say the following in addition to our institution spec above: 
+
+    workflows:
+      My first workflow:
+        use id affix: true
+      cat lang:
+        - 'fre'
+    collections:
+      German cataloging collection:
+      cat lang:
+        - 'ger'
+
+If we tell the script to use the "My first workflow" config and the "German cataloging collection" config, internally it will produce the following instructions for itself: 
+      cat lang:
+        - 'eng'
+        - 'fre'
+        - 'ger'
+
+List options are deduplicated after they are combined, so if for some reason we had specified a cat lang of 'eng' in our institution, workflow, and collection configs, the script will only check for English, and it will only do it once. Internally, it will have: 
+
+      cat lang:
+        - 'eng'
