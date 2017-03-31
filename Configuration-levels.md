@@ -34,8 +34,7 @@ When the script runs, you tell it what workflow and what collection configs to u
 # But how are the configs combined when the script runs? 
 We start with the options in your institution config. 
 
-`
-institution: 
+`institution: 
   main id: '001'
   merge id: '019'
   cat lang:
