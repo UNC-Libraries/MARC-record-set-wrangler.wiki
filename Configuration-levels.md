@@ -157,6 +157,7 @@ For example, we could say the following in addition to our institution spec abov
         - 'ger'
 
 If we tell the script to use the "My first workflow" config and the "German cataloging collection" config, internally it will produce the following instructions for itself: 
+
       cat lang:
         - 'eng'
         - 'fre'
