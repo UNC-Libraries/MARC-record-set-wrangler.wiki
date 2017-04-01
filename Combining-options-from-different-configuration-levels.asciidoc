@@ -1,10 +1,10 @@
 :toc: macro
 
-toc::[]
-
 There are several different types of options, each following a different pattern. 
 
 How an option used in multiple config levels interacts depends on what type of option it is. 
+
+toc::[]
 
 == Option pattern: simple booleans
 Below, _use id affix_ is an example of a simple boolean option.
