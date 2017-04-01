@@ -110,6 +110,8 @@ Simple value options look a lot like boolean options, BUT:
 * their value can be anything, not just true or false
 * their values need to be in quotes (single or double)
 
+'main id' and 'merge id' are simple value options.
+
 With one important exception, simple options combine like boolean options: the simple option value from a more specific config will be used. 
 
 [source,yaml]
@@ -175,7 +177,7 @@ SPR new recs,springerlink,spr,Collection value only because workflow value is co
 WCM full set,rsc,wcmrsc,Collection value appended to workflow value
 |====================================================================================================================
 
-What if we added the following to our institutional config?
+What if we added the following to our institution config?
 
 [source,yaml]
   id affix value: 'unc'
@@ -192,39 +194,74 @@ SPR new recs,springerlink,uncspr,institution + collection -- workflow value is c
 === Option pattern: Lists
 Lists start after a colon(:) and each item in a list is on a new line starting with a hyphen(-). 
 
-In the institution config above, 'cat lang' and 'warning flag spec' are both lists. Each of them is a list of one item. ('Subfields', underneath 'warning flag spec' is a list of two items).
+[source,yaml]
+----
+---
+institution: 
+  cat lang:
+    - 'eng'
+  warning flag spec:
+    - tag: '999'
+      i1: '6'
+      i2: '6'
+      subfields:
+        - delimiter: 'a'
+          value: 'WARNING'
+        - delimter: 'b'
+          value: '[WARNINGTEXT]'
 
-When a list option is specified at multiple levels, the list item(s) from the more specific config is added to the list from the broader config. 
+In the institution config above, 'cat lang' and 'warning flag spec' are list options. Each of them is a list of one item. 
 
-For example, we could say the following in addition to our institution spec above: 
+NOTE: 'Subfields', nested underneath 'warning flag spec,' is a list of two items, where each list item has two key/value pairs: 'delimiter' and 'value'.
+
+When a given list option is specified at multiple specification levels, the list item(s) from the more specific config is added to the list from the broader config. 
 
 [source,yaml]
 ----
-workflows:
-  My first workflow:
-    use id affix: true
+institution: 
   cat lang:
-    - 'fre'
+    - 'eng'
+workflows:
+  Quebec project:
+    use id affix: true
+    cat lang:
+      - 'fre'
 collections:
   German cataloging collection:
-  cat lang:
-    - 'ger'
+    cat lang:
+      - 'ger'
 ----
 
-If we tell the script to use the "My first workflow" config and the "German cataloging collection" config, internally it will produce the following instructions for itself: 
+.Specification combination: list: cat lang, example 1
+[format="csv"]
+[options="header"]
+|====================================================================================================================
+workflow spec,Collection spec,Result,Note/explanation
+Quebec project,German cataloging collections,"eng, fre, ger",institution + collection + workflow
+|====================================================================================================================
 
-[source,yaml]
-----
-  cat lang:
-    - 'eng'
-    - 'fre'
-    - 'ger'
-----
-
-List options are deduplicated after they are combined, so if for some reason we had specified a cat lang of 'eng' in our institution, workflow, and collection configs, the script will only check for English, and it will only do it once. Internally, it will have: 
+List options are deduplicated after they are combined, so if for some reason we had specified a cat lang of 'eng' in our institution, workflow, and collection configs, the script will only check for English language of cataloging:
 
 [source,yaml]
 ----
+institution: 
   cat lang:
     - 'eng'
+workflows:
+  Quebec project:
+    cat lang:
+      - 'fre'
+collections:
+  German cataloging collection:
+    cat lang:
+      - 'ger'
 ----
+
+.Specification combination: list: cat lang, example 2
+[format="csv"]
+[options="header"]
+|====================================================================================================================
+workflow spec,Collection spec,Result,Note/explanation
+Quebec project,German cataloging collections,eng,"institution + collection + workflow, deduplicated"
+|====================================================================================================================
+
