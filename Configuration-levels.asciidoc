@@ -213,6 +213,9 @@ institution:
 
 In the institution config above, 'cat lang' and 'warning flag spec' are list options. Each of them is a list of one item. 
 
+* _cat lang_'s single list item is the value 'eng'
+* _warning flag spec_'s single list item is the specification of an entire MARC field: tag, indicators, and subfields (and their values)
+
 NOTE: 'Subfields', nested underneath 'warning flag spec,' is a list of two items, where each list item has two key/value pairs: 'delimiter' and 'value'.
 
 When a given list option is specified at multiple specification levels, the list item(s) from the more specific config is added to the list from the broader config. 
