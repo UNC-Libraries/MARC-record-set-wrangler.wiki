@@ -1,6 +1,6 @@
-= Configuration levels
-:toc:
-:toc-placement: preamble
+:toc: macro
+
+toc::[]
 
 == Vocabulary used 
 * "Your config" or "config file" refers to your customized config.yaml file, containing all your settings
