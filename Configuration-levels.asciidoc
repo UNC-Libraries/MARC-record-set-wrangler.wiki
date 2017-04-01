@@ -14,7 +14,7 @@ You can set options at three levels in your config:
 * Workflow
 * Collection
 
-.Why the different levels? 
+== Why the different levels? 
 
 The intent was to allow this tool to be as flexible as possible, and to be able to use it to do different things without having to completely reset all your options every time. 
 
@@ -24,7 +24,7 @@ The basic idea behind the configuration levels is:
 * There are some general kinds of workflows that apply to multiple collections. You may need to split incoming MARC into separate files based on whether the records are going to overlay existing records in your system. The options to make this happen make sense as **workflow** options, since this might be useful for lots of collections.
 * We often have collection-specific requirements. Examples include: adding a field with the collection name, or a collection-specific prefix or suffix added to the record ID(s). Configure these as **collection** options. 
 
-.When you run the script: 
+== When you run the script: 
 
 * Your institution options are always used
 * All your workflow configs are listed and you pick which one you want to use
@@ -37,11 +37,10 @@ If you wanted to specify all your options in your institution config and just us
 
 You can repeat the same option at each configuration level, using different values at each level.
 
-WARNING: If you start repeating options in different levels of your config, you will need to know how different types of options at different configuration levels get combined when you run the script. More info on that here. 
+IMPORTANT: If you start repeating options in different levels of your config, you will need to know how different types of options at different configuration levels get combined when you run the script. More info on that [here](https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Combining-options-from-different-configuration-levels). 
 
 You can sort of do whatever you like. 
 
 When the script runs, you tell it what workflow and what collection configs to use. It combines these with your institution config and does what you've specified. 
 
 CAUTION: I'm sure there are some weird combinations of things that I haven't thought of that probably break or cause ridiculous behavior. 
-
