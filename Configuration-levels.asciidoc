@@ -37,7 +37,7 @@ If you wanted to specify all your options in your institution config and just us
 
 You can repeat the same option at each configuration level, using different values at each level.
 
-IMPORTANT: If you start repeating options in different levels of your config, you will need to know how different types of options at different configuration levels get combined when you run the script. More info on that https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Combining-options-from-different-configuration-levels [here]. 
+IMPORTANT: If you start repeating options in different levels of your config, you will need to know how different types of options at different configuration levels get combined when you run the script. More info on that https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Combining-options-from-different-configuration-levels[here]. 
 
 You can sort of do whatever you like. 
 
