@@ -6,20 +6,41 @@ An option *may* be included in multiple configs, even if you are going to use th
 
 For each option below you'll find: 
 
-* option type
 * a description of what the option means/does
+* option type
 * dependencies (other options that must be set if you use this one)
-* how to set the option
+* option format - how to set the option, eventually with examples of behavior for each
 
 toc::[]
 
+== clean ids
+desc
+
+Option type::
+    list
+Dependencies::
+    Requires::
+        _main id_ - needs to know what _main id_ to clean
+    Required by::
+        _merge id?_ - 
+
+.Format and examples
+
+wheee!
+
 == main id
+The main/default overlay match point in your system. 
+
+INFORMATION: The script currently does all of its internal identification/comparison of records based on 001, based on the assumptions that: (a) Batch record sets without an 001 value are rare; and (b) In most cases, combination of 001/019a replicates the identification of merge records possible based on 035a/035z comparison. 
+
+INFORMATION: This tool was originally designed to handle MARC batches delivered by OCLC WorldShare Collection Manager, where these assumptions are safe. If I run into cases where they do not hold (as I expect I will), then I'll have to revisit the role of the _main id_ option.
+
 Option type::
     simple value
-Option description::
-    blah blah
 Dependencies::
-    _use id affix_ - blah
-    _manip_ - blah
-Setting format::
-    blajf;ha
+    Required by::
+        _use id affix_ - needs to know what _main id_ to add affix to
+    Required by::
+        _clean ids_ - needs to know what _main id_ to clean
+
+
