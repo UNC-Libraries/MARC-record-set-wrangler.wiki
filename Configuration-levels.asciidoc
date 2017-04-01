@@ -1,3 +1,7 @@
+= Configuration levels
+:toc:
+:toc-placement: preamble
+
 == Vocabulary used 
 * "Your config" or "config file" refers to your customized config.yaml file, containing all your settings
 * "Configs" - used to refer to a set of options. Along with your institution config, you may have 3 workflow configs and 7 collection configs set up in your config file. 
