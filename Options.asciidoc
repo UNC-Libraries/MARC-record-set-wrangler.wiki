@@ -1,0 +1,25 @@
+:toc: macro
+
+An option cannot be repeated in the same https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Configuration-levels#vocabulary-used[config].
+
+An option *may* be included in multiple configs, even if you are going to use those configs together. In this case you probably want to know https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Combining-options-from-different-configuration-levels[how the option settings from the different config levels will interact]. 
+
+For each option below you'll find: 
+
+* option type
+* a description of what the option means/does
+* dependencies (other options that must be set if you use this one)
+* how to set the option
+
+toc::[]
+
+== main id
+Option type::
+    simple value
+Option description::
+    blah blah
+Dependencies::
+    _use id affix_ - blah
+    _manip_ - blah
+Setting format::
+    blajf;ha
