@@ -128,11 +128,11 @@ NOTE: Yes this example is nonsense. I can't imagine anyone needing these setting
 [format="csv"]
 [options="header"]
 |====================================================================================================================
-|workflow spec,Collection spec,Result,Note/explanation
-|New recs only,these ebooks,019a,Collection overrides workflow overrides institution
-|New recs only,those journals,035z,Collection option is commented out! Workflow overrides institution
-|New + changed journal,these ebooks,019a,"Collection overrides workflow overrides institution, and they're all the same anyway"
-|New + changed journal,those journals,019a,"Collection overrides workflow overrides institution, but collection's merge id option is commented out"
+workflow spec,Collection spec,Result,Note/explanation
+New recs only,these ebooks,019a,Collection overrides workflow overrides institution
+New recs only,those journals,035z,Collection option is commented out! Workflow overrides institution
+New + changed journal,these ebooks,019a,"Collection overrides workflow overrides institution, and they're all the same anyway"
+New + changed journal,those journals,019a,"Collection overrides workflow overrides institution, but collection's merge id option is commented out"
 |====================================================================================================================
 
 === The important simple value exception: id affix value
@@ -157,10 +157,29 @@ collections:
     id affix value: 'rsc'
 ----
 
-* If we use the 'WCM full set' workflow on 'springerlink' collection, the id affix value will be: 'wcmspr' (collection value appended to workflow value)
-** If we set "id affix value: 'unc'" in our institution config, we'd get: 'uncwcmspr'
-* If we use the 'SPR new recs' workflow on 'springerlink' collection, the id affix value will be: 'spr' (collection value only because workflow value is commented out and there is no institution value)
-* If we use the 'WCM full set' workflow on 'rsc' collection, the id affix value will be: 'wcmrsc' (collection value appended to workflow value)
+.Specification combination: id affix value (simple value exception)
+[format="csv"]
+[options="header"]
+|====================================================================================================================
+workflow spec,Collection spec,Result,Note/explanation
+WCM full set,springerlink,wcmspr,Collection value appended to workflow value
+SPR new recs,springerlink,spr,Collection value only because workflow value is commented out and there is no institution value
+WCM full set,rsc,wcmrsc,Collection value appended to workflow value
+|====================================================================================================================
+
+What if we added the following to our institutional config?
+
+[source,yaml]
+  id affix value: 'unc'
+
+.Specification combination: id affix value (simple value exception)
+[format="csv"]
+[options="header"]
+|====================================================================================================================
+workflow spec,Collection spec,Result,Note/explanation
+WCM full set,springerlink,uncwcmspr,institution + collection + workflow
+SPR new recs,springerlink,uncspr,institution + collection -- workflow value is commented out
+|====================================================================================================================
 
 === Option pattern: Lists
 Lists start after a colon(:) and each item in a list is on a new line starting with a hyphen(-). 
