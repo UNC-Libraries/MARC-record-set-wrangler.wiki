@@ -209,6 +209,7 @@ institution:
           value: 'WARNING'
         - delimter: 'b'
           value: '[WARNINGTEXT]'
+----
 
 In the institution config above, 'cat lang' and 'warning flag spec' are list options. Each of them is a list of one item. 
 
