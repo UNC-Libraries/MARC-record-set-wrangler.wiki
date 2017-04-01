@@ -19,9 +19,9 @@ desc
 Option type::
     list
 Dependencies::
-    Requires::
+    Requires;;
         _main id_ - needs to know what _main id_ to clean
-    Required by::
+    Required by;;
         _merge id?_ - 
 
 .Format and examples
