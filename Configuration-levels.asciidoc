@@ -104,7 +104,7 @@ A boolean option set in a workflow config will override the same option set in t
 
 A boolean option in a collection config will override the same option set in the institution config or the workflow config it is being used with. 
 
-=== Simple values
+=== Option pattern: Simple values
 Simple value options look a lot like boolean options, BUT:
 
 * their value can be anything, not just true or false
