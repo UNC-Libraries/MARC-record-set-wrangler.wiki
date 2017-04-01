@@ -14,7 +14,7 @@ Below, _use id affix_ is an example of a simple boolean option.
 ---
 institution: 
   main id: '001'
-  merge id: '019'
+  merge id: '019a'
   use id affix: false
 ----
 
@@ -75,7 +75,7 @@ workflow spec,Collection spec,Result,Note/explanation
 New recs only,these ebooks,019a,Collection overrides workflow overrides institution
 New recs only,those journals,035z,Collection option is commented out! Workflow overrides institution
 New + changed journal,these ebooks,019a,"Collection overrides workflow overrides institution, and they're all the same anyway"
-New + changed journal,those journals,019a,"Collection overrides workflow overrides institution, but collection's merge id option is commented out"
+New + changed journal,those journals,019a,"Collection overrides workflow overrides institution, but collection's _merge id_ option is commented out"
 |====================================================================================================================
 
 == The important simple value exception: _id affix value_
