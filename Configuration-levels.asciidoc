@@ -9,6 +9,7 @@ toc::[]
 
 == The three levels
 You can set options at three levels in your config: 
+
 * Institution
 * Workflow
 * Collection
