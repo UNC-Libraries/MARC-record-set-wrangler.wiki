@@ -24,7 +24,7 @@ Dependencies::
     Required by;;
         _merge id?_ - 
 
-.Format and examples
+.Format and examples 
 
 wheee!
 
@@ -38,9 +38,9 @@ INFORMATION: This tool was originally designed to handle MARC batches delivered 
 Option type::
     simple value
 Dependencies::
-    Required by::
+    Required by;;
         _use id affix_ - needs to know what _main id_ to add affix to
-    Required by::
+    Required by;;
         _clean ids_ - needs to know what _main id_ to clean
 
 
