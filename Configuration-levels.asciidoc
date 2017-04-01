@@ -37,7 +37,7 @@ When the script runs, you tell it what workflow and what collection configs to u
 CAUTION: I'm sure there are some weird combinations of things that I haven't thought of that probably break or cause ridiculous behavior. 
 
 == But how are the configs combined when the script runs? 
-We start with the options in your institution config. 
+Here's an example of a partial institution config:
 
 [source,yaml]
 ----
@@ -81,12 +81,16 @@ An example of a simple boolean pattern in the institution config above is:
 [source,yaml]
   use id affix: false
 
-A boolean option's values can only be: true or false. Also, notice that these terms are not in quotes.
+A boolean option's values can only be: true or false. 
 
-A boolean option set in a more specific config will override the same boolean option set in a higher level config. The following specifies that we do want to use id affix for this particular workflow: 
+TIP: Also, notice that these terms are not in quotes.
+
+A boolean option set in a more specific config will override the same boolean option set in a higher level config. 
 
 [source,yaml]
 ----
+institution:
+  use id affix: false
 workflows:
   My first workflow:
     use id affix: true
