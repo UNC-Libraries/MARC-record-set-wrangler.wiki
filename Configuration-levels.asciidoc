@@ -254,11 +254,11 @@ institution:
 workflows:
   Quebec project:
     cat lang:
-      - 'fre'
+      - 'eng'
 collections:
   German cataloging collection:
     cat lang:
-      - 'ger'
+      - 'eng'
 ----
 
 .Specification combination: list: cat lang, example 2
@@ -269,3 +269,92 @@ workflow spec,Collection spec,Result,Note/explanation
 Quebec project,German cataloging collections,eng,"institution + collection + workflow, deduplicated"
 |====================================================================================================================
 
+=== Option pattern: Map, or set of key-value pairs
+A map option is a set of key-value pairs, where: 
+
+* each key-value pair is on a new line
+* there are *no* hyphens, which is different from a list option
+* each key is separated from its value by a colon(:)
+* each key in the map is a unique value---no duplicate keys in a map 
+
+_elvl AC map_ below is an example of a map option. 
+
+[source,yaml]
+----
+---
+institution: 
+  elvl AC map:
+    '2': 'noAC'
+    '3': 'noAC'
+    '4': 'noAC'
+    '5': 'noAC'
+    '7': 'noAC'
+    '8': 'noAC'
+    'K': 'noAC'
+    'L': 'noAC'
+    'M': 'noAC'
+    'J': 'noAC'
+    ' ': 'AC'
+    '1': 'AC'
+    'I': 'AC'
+----
+
+How a given map option defined in multiple configuration levels is combined depends on whether map keys being specified at the lower-level spec are defined in the higher-level spec.
+
+==== If key is already defined in higher-level spec
+The value in the lower-level spec will override the higher-level spec.
+
+If we have the following spec and use the _not under AC_ workflow, the script will identify records with blank, 1, or I encoding level as *not* being under authority control. 
+
+[source,yaml]
+----
+---
+institution: 
+  elvl AC map:
+    '2': 'noAC'
+    '3': 'noAC'
+    '4': 'noAC'
+    '5': 'noAC'
+    '7': 'noAC'
+    '8': 'noAC'
+    'K': 'noAC'
+    'L': 'noAC'
+    'M': 'noAC'
+    'J': 'noAC'
+    ' ': 'AC'
+    '1': 'AC'
+    'I': 'AC'
+workflows:
+  not under AC:
+    ' ': 'noAC'
+    '1': 'noAC'
+    'I': 'noAC'
+----
+
+==== If a new key is defined in lower-level spec
+The new key-value pair from the lower-level spec is added to the key-value pairs specified for that option in the higher-level spec.
+
+If we have the following spec and use the _weird vendor specific elvl_ collection, the script will identify records with P encoding level as being under authority control. 
+
+[source,yaml]
+----
+---
+institution: 
+  elvl AC map:
+    '2': 'noAC'
+    '3': 'noAC'
+    '4': 'noAC'
+    '5': 'noAC'
+    '7': 'noAC'
+    '8': 'noAC'
+    'K': 'noAC'
+    'L': 'noAC'
+    'M': 'noAC'
+    'J': 'noAC'
+    ' ': 'AC'
+    '1': 'AC'
+    'I': 'AC'
+collections:
+  weird vendor specific elvl:
+    'P': 'AC'
+----
