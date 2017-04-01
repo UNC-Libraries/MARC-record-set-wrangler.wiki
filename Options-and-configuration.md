@@ -11,4 +11,4 @@ More details on:
 - Specifying MARC for...
   - [Identifying which fields to include or omit from comparisons](https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Spec-MARC-for-ID)
   - [Writing fields into MARC records](https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Spec-MARC-for-field-add)
-- [Combination of options at different configuration levels](Combining options from different configuration levels)
+- [Combination of options at different configuration levels](https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Combining-options-from-different-configuration-levels)
