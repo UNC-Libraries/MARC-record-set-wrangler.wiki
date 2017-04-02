@@ -248,15 +248,9 @@ workflows:
         replace: ''
       - find: '\\$'
         replace: ''
-    use id affix: true
-    affix type: 'suffix'
-    id affix value: 'wcm'
     use existing record set: true
     overlay merged records: true
     manipulate 019 for overlay: true
-collections:
-  Springer 2016:
-    id affix value: 'SPR2016'
 ----
 
 *Existing record*
