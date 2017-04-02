@@ -14,15 +14,52 @@ For each option below you'll find:
 toc::[]
 
 == clean ids
-desc
+List of regular expression find/replace operations to do on the specified ID values, to clean/modify your IDs. 
 
 Option type::
     list
 Dependencies::
     Requires;;
         _main id_ - needs to know what _main id_ to clean
-    Requires;;
-        _merge id_ - ?
+
+TIP: If you have specified _overlay merged records: true_, make sure you have specified _merge id_ (usually 019a or 035z) in addition to _main id_. Not doing so won't cause the script to fail, but your overlays might not work as expected.
+
+The _clean ids_ option in the _WCM_ workflow config below specifies 3 regular expression find/replace operations to be done. 
+
+TIP: The find/replace operations will be done in order, which sometimes makes a difference. Can get tricky if you are specifying _clean ids_ options in workflow and collection configs that will be combined.
+
+[source,yaml]
+----
+---
+institution: 
+  main id: '001'
+workflows:
+  WCM:
+    clean ids:
+      - find: '^o(c[mn]|n)'
+        replace: ''
+      - find: ' *$'
+        replace: ''
+      - find: '\\$'
+        replace: ''
+----
+
+[width="80%",cols="3,^2,^2,10",options="header"]
+|=========================================================
+|Date |Duration |Avg HR |Notes
+
+|22-Aug-08 |10:24 | 157 |
+Worked out MSHR (max sustainable heart rate) by going hard
+for this interval.
+
+|22-Aug-08 |23:03 | 152 |
+Back-to-back with previous interval.
+
+|24-Aug-08 |40:00 | 145 |
+Moderately hard interspersed with 3x 3min intervals (2min
+hard + 1min really hard taking the HR up to 160).
+
+|=========================================================
 
 == main id
 The main/default overlay match point in your system. Tells script which field/subfield to edit if you are adding id affix or cleaning the ids. 
@@ -40,6 +77,7 @@ Dependencies::
         _clean ids_ - needs to know what _main id_ to clean
 
 If _main id_ is a MARC control Field (i.e. in the 001-009 range), specify only the MARC tag:
+
 [source,yaml]
 ----
 ---
@@ -48,6 +86,7 @@ institution:
 ----
 
 If _main id_ is a MARC variable Field (i.e. in the 001-009 range), specify the MARC tag and subfield delimiter:
+
 [source,yaml]
 ----
 ---
