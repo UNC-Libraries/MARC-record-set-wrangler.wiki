@@ -25,7 +25,8 @@ Dependencies::
     Required by;;
         _use id affix_ - needs to know whether to add _id affix value_ as a prefix or a suffix
 
-=== Format/examples
+*Format/examples*
+
 There are only two possible valid values: 
 
 [source,yaml]
@@ -49,7 +50,8 @@ Dependencies::
 
 TIP: If you have specified _overlay merged records: true_, make sure you have specified _merge id_ (usually 019a or 035z) in addition to _main id_. Not doing so won't cause the script to fail, but your overlays might not work as expected.
 
-=== Format/examples
+*Format/examples*
+
 * Specify a list of find/replace operations to be carried out on your _main id_ and/or _merge id_ fields/subfields
 * *Find/replace values must be specified as regular expressions* -- I have not tested any advanced lookahead/lookbehind or capture replacements 
 * The find/replace *operations will be done in order*, which sometimes makes a difference. Can get tricky if you are specifying _clean ids_ options in workflow and collection configs that will be combined.
@@ -125,6 +127,20 @@ workflows:
 =035  \\$a(OCoLC)55796742$zOCLC224254918$zOCLC882239529$zOCLC922980225
 ----
 
+== id affix value
+Option type::
+    simple value (exception to the config combination rules for this type --- augments rather than replaces parent config values)
+Dependencies::
+    Required by;;
+        _use id affix_ - needs to know what to add as a prefix or a suffix
+
+*Format/examples*
+
+[source,yaml]
+  id affix value: 'wcm'
+
+For examples, see the _use id affix_ option
+
 == main id
 The main/default overlay match point in your system. Tells script which field/subfield to edit if you are adding id affix or cleaning the ids. 
 
@@ -140,7 +156,8 @@ Dependencies::
     Required by;;
         _clean ids_ - needs to know what _main id_ to clean
 
-=== Format/examples
+*Format/examples*
+
 If _main id_ is a MARC control Field (i.e. in the 001-009 range), specify only the MARC tag:
 
 [source,yaml]
@@ -174,7 +191,8 @@ Dependencies::
     Requires;;
         _id affix value_ - needs to know what affix to add
 
-=== Format/examples
+*Format/examples*
+
 ''''
 *Add prefix to 001s*
 
