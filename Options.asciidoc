@@ -30,12 +30,12 @@ Dependencies::
 There are only two possible valid values: 
 
 [source,yaml]
-  affix type: prefix
+  affix type: 'prefix'
 
 OR
 
 [source,yaml]
-  affix type: suffix
+  affix type: 'suffix'
 
 For examples, see the _use id affix_ option
 
@@ -179,6 +179,74 @@ institution:
 NOTE: _main id_ doesn't have to be in your institution config, but in most cases it makes sense there.
 
 For _main id_ use examples, see any of the options that depend on _main id_.
+
+== overlay merged records
+Option type::
+    boolean
+Dependencies::
+    Requires;;
+        _use existing record set: true_ - Script will fail if you ask it to figure out overlays, if you don't give it an existing file to use
+    Required by;;
+        _manipulate 019 for overlay: true_ - The only reason to manipulate 019s for overlay is if you are overlaying on merged records, so script fails if you aren't doing that
+    Required by;;
+        _flag overlay type: true_ - Overlay type will always be on Main ID if you are not overlaying on merged records
+
+== manipulate 019 for overlay
+Option type::
+    boolean
+Dependencies::
+    Requires;;
+        _overlay merged records: true_ - The only reason to manipulate 019s for overlay is if you are overlaying on merged records, so script fails if you aren't doing that
+
+== flag overlay type
+If true, writes a new field into any incoming MARC records expected to overlay, specifying whether the record is expected to overlay on main ID or merge ID.
+
+Option type::
+    boolean
+Dependencies::
+    Requires;;
+        _overlay merged records: true_ - Overlay type will always be on Main ID if you are not overlaying on merged records
+    Requires;;
+        _overlay type flag spec_ - Script must know how you want the MARC field 'flag' written into the record.
+
+== overlay type flag spec
+Specifies exactly what MARC field(s) should be added to indicate the overlay type of each incoming record expected to overlay. 
+
+Option type::
+    list
+Dependencies::
+    Required by;;
+        _flag overlay type: true_ - Script must know how you want the MARC field 'flag' written into the record.
+
+== use existing record set
+If you want to compare an incoming record set against an earlier version of the same set, this should be true.
+
+If true, the script will: 
+
+* verify that at least one existing record file exists
+* ingests all records from existing record file(s) and prepares them to be compared with incoming records
+
+Option type::
+    boolean
+Dependencies::
+    Requires;;
+        At least one .mrc file in the existing_marc directory
+    Required by;;
+        _overlay merged records_ - Script will fail if you ask it to figure out overlays, if you don't give it an existing file to use
+
+*Format/examples*
+
+There are only two possible valid values: 
+
+[source,yaml]
+  use existing record set: true
+
+OR
+
+[source,yaml]
+  use existing record set: false
+
+For examples of this option, see the other options that require this one. 
 
 == use id affix
 If true, will add some value as a prefix or suffix to the IDs you've specified.
