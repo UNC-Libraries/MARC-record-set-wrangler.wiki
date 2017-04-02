@@ -11,6 +11,8 @@ For each option below you'll find:
 * dependencies (other options that must be set if you use this one)
 * option format - how to set the option, eventually with examples of behavior for each
 
+In general, the examples assume that options not shown are not set. 
+
 toc::[]
 
 == clean ids
@@ -44,23 +46,16 @@ workflows:
         replace: ''
 ----
 
-[width="80%",cols="3,^2,^2,10",options="header"]
+[options="header"]
 |=========================================================
-|Date |Duration |Avg HR |Notes
+|Script input |Script output
 
-|22-Aug-08 |10:24 | 157 |
-Worked out MSHR (max sustainable heart rate) 
-
-by going hard
-for this interval.
-
-|22-Aug-08 |23:03 | 152 |
-Back-to-back with previous interval.
-
-|24-Aug-08 |40:00 | 145 |
-Moderately hard interspersed with 3x 3min intervals (2min
-hard + 1min really hard taking the HR up to 160).
-
+|=001  ocm55796742\ +
+=019  \\$a224254918$a882239529$a922980225 +
+=035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
+|=001  55796742 +
+=019  \\$a224254918$a882239529$a922980225 +
+=035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
 |=========================================================
 
 == main id
