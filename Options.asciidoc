@@ -181,6 +181,10 @@ NOTE: _main id_ doesn't have to be in your institution config, but in most cases
 For _main id_ use examples, see any of the options that depend on _main id_.
 
 == overlay merged records
+If false, the script only tries to match new to existing records on the main id (internally 001 is used as matchpoint -- see _main id_ option documentation for reason behind that)
+
+If true, the script will also try to match new to existing records on merge id (internally, 019a)
+
 Option type::
     boolean
 Dependencies::
@@ -191,12 +195,90 @@ Dependencies::
     Required by;;
         _flag overlay type: true_ - Overlay type will always be on Main ID if you are not overlaying on merged records
 
+*Format/examples*
+
+There are only two possible valid values: 
+
+[source,yaml]
+  overlay merged records: true
+
+OR
+
+[source,yaml]
+  overlay merged records: false
+
+For examples of this option, see the other options that require this one. 
+
 == manipulate 019 for overlay
+If true, ensures the 019a in an incoming record, which matches the main id (001) of an existing record, is moved to the beginning of 019 field to achieve overlay
+
+Useful if your system can't handle matching on subsequent 019s for whatever reason
+
 Option type::
     boolean
 Dependencies::
     Requires;;
         _overlay merged records: true_ - The only reason to manipulate 019s for overlay is if you are overlaying on merged records, so script fails if you aren't doing that
+
+*Format/examples*
+
+There are only two possible valid values: 
+
+[source,yaml]
+  manipulate 019 for overlay: true
+
+OR
+
+[source,yaml]
+  manipulate 019 for overlay: false
+
+''''
+[source,yaml]
+----
+institution: 
+  show combined config: false
+  main id: '001'
+  merge id: '019a'
+workflows:
+  WCM:
+    clean ids:
+      - find: '^o(c[mn]|n)'
+        replace: ''
+      - find: ' *$'
+        replace: ''
+      - find: '\\$'
+        replace: ''
+    use id affix: true
+    affix type: 'suffix'
+    id affix value: 'wcm'
+    use existing record set: true
+    overlay merged records: true
+    manipulate 019 for overlay: true
+collections:
+  Springer 2016:
+    id affix value: 'SPR2016'
+----
+
+*Existing record*
+
+[source,marc]
+----
+=001  ocn964614984
+=019  \\$a964922865
+----
+
+*Incoming record:*
+
+[source,marc]
+----
+=001  ocn972505257
+=019  \\$a964614984$a964922865$a965145436$a966396032$a967710583$a971074464$a972608176
+----
+
+*Output record:*
+[source,marc]
+----
+
 
 == flag overlay type
 If true, writes a new field into any incoming MARC records expected to overlay, specifying whether the record is expected to overlay on main ID or merge ID.
@@ -208,6 +290,20 @@ Dependencies::
         _overlay merged records: true_ - Overlay type will always be on Main ID if you are not overlaying on merged records
     Requires;;
         _overlay type flag spec_ - Script must know how you want the MARC field 'flag' written into the record.
+
+*Format/examples*
+
+There are only two possible valid values: 
+
+[source,yaml]
+  flag overlay type: true
+
+OR
+
+[source,yaml]
+  flag overlay type: false
+
+For examples of this option, see the other options that require this one. 
 
 == overlay type flag spec
 Specifies exactly what MARC field(s) should be added to indicate the overlay type of each incoming record expected to overlay. 
