@@ -11,9 +11,32 @@ For each option below you'll find:
 * dependencies (other options that must be set if you use this one)
 * option format - how to set the option, eventually with examples of behavior for each
 
-In general, the examples assume that options not shown are not set. 
+In general, the examples assume that:
+
+* options not shown are not set
+* input/output fields not shown are not affected
 
 toc::[]
+
+== affix type
+Option type::
+    simple value
+Dependencies::
+    Required by;;
+        _use id affix_ - needs to know whether to add _id affix value_ as a prefix or a suffix
+
+=== Format/examples
+There are only two possible valid values: 
+
+[source,yaml]
+  affix type: prefix
+
+OR
+
+[source,yaml]
+  affix type: suffix
+
+For examples, see the _use id affix_ option
 
 == clean ids
 List of regular expression find/replace operations to do on the specified ID values, to clean/modify your IDs. 
@@ -55,8 +78,6 @@ workflows:
 [source,marc]
 ----
 =001  ocm55796742\
-=019  \\$a224254918$a882239529$a922980225
-=035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
 ----
 
 *Output:*
@@ -64,8 +85,6 @@ workflows:
 [source,marc]
 ----
 =001  55796742
-=019  \\$a224254918$a882239529$a922980225
-=035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
 ----
 
 ''''
@@ -95,7 +114,6 @@ workflows:
 [source,marc]
 ----
 =001  ocm55796742\
-=019  \\$a224254918$a882239529$a922980225
 =035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
 ----
 
@@ -104,7 +122,6 @@ workflows:
 [source,marc]
 ----
 =001  55796742
-=019  \\$a224254918$a882239529$a922980225
 =035  \\$a(OCoLC)55796742$zOCLC224254918$zOCLC882239529$zOCLC922980225
 ----
 
