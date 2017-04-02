@@ -46,19 +46,24 @@ workflows:
         replace: ''
 ----
 
-===================
 *Input:*
 
-=001  ocm55796742\ +
-=019  \\$a224254918$a882239529$a922980225 +
+[source,marc]
+----
+=001  ocm55796742\
+=019  \\$a224254918$a882239529$a922980225
 =035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
+----
 
 *Output:*
 
-=001  55796742 +
-=019  \\$a224254918$a882239529$a922980225 +
+[source,marc]
+----
+=001  55796742
+=019  \\$a224254918$a882239529$a922980225
 =035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
-===================
+----
+
 
 == main id
 The main/default overlay match point in your system. Tells script which field/subfield to edit if you are adding id affix or cleaning the ids. 
