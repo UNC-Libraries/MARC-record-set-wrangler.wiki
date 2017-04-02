@@ -123,6 +123,7 @@ Dependencies::
     Required by;;
         _clean ids_ - needs to know what _main id_ to clean
 
+=== Format/examples
 If _main id_ is a MARC control Field (i.e. in the 001-009 range), specify only the MARC tag:
 
 [source,yaml]
@@ -146,7 +147,7 @@ NOTE: _main id_ doesn't have to be in your institution config, but in most cases
 For _main id_ use examples, see any of the options that depend on _main id_.
 
 == use id affix
-desc
+If true, will add some value as a prefix or suffix to the IDs you've specified.
 
 Option type::
     boolean
@@ -155,3 +156,72 @@ Dependencies::
         _affix type_ - needs to know whether to add prefix or suffix
     Requires;;
         _id affix value_ - needs to know what affix to add
+
+=== Format/examples
+''''
+*Add prefix to 001s*
+
+[source,yaml]
+----
+---
+institution: 
+  main id: '001'
+workflows:
+  WCM:
+    use id affix: true
+    affix type: 'prefix'
+    id affix value: 'wcm'
+----
+
+*Input:*
+
+[source,marc]
+----
+=001  55796742
+=019  \\$a224254918$a882239529$a922980225
+=035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
+----
+
+*Output:*
+
+[source,marc]
+----
+=001  wcm55796742
+=019  \\$a224254918$a882239529$a922980225
+=035  \\$a(OCoLC)55796742$z(OCoLC)224254918$z(OCoLC)882239529$z(OCoLC)922980225
+----
+
+''''
+*Add suffix to 001 and 019a, using workflow- and collection-level specs*
+
+[source,yaml]
+----
+---
+institution: 
+  main id: '001'
+  merge id: '019a'
+workflows:
+  WCM:
+    use id affix: true
+    affix type: 'suffix'
+    id affix value: 'wcm'
+collections:
+  SpringerLink:
+    id affix value: 'SPR'
+----
+
+*Input:*
+
+[source,marc]
+----
+=001  55796742
+=019  \\$a224254918$a882239529$a922980225
+----
+
+*Output:*
+
+[source,marc]
+----
+=001  55796742wcmSPR
+=019  \\$a224254918wcmSPR$a882239529wcmSPR$a922980225wcmSPR
+----
