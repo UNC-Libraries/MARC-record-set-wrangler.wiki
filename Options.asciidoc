@@ -278,7 +278,9 @@ collections:
 *Output record:*
 [source,marc]
 ----
-
+=001  972505257
+=019  \\$a964614984$a964922865$a965145436$a966396032$a967710583$a971074464$a972608176
+----
 
 == flag overlay type
 If true, writes a new field into any incoming MARC records expected to overlay, specifying whether the record is expected to overlay on main ID or merge ID.
