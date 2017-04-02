@@ -27,9 +27,9 @@ Dependencies::
 TIP: If you have specified _overlay merged records: true_, make sure you have specified _merge id_ (usually 019a or 035z) in addition to _main id_. Not doing so won't cause the script to fail, but your overlays might not work as expected.
 
 === Format/examples
-The _clean ids_ option in the _WCM_ workflow config below specifies 3 regular expression find/replace operations to be done. 
-
-TIP: The find/replace operations will be done in order, which sometimes makes a difference. Can get tricky if you are specifying _clean ids_ options in workflow and collection configs that will be combined.
+* Specify a list of find/replace operations to be carried out on your _main id_ and/or _merge id_ fields/subfields
+* *Find/replace values must be specified as regular expressions* -- I have not tested any advanced lookahead/lookbehind or capture replacements 
+* The find/replace *operations will be done in order*, which sometimes makes a difference. Can get tricky if you are specifying _clean ids_ options in workflow and collection configs that will be combined.
 
 ''''
 *To clean up OCLC numbers in 001*
@@ -107,8 +107,6 @@ workflows:
 =019  \\$a224254918$a882239529$a922980225
 =035  \\$a(OCoLC)55796742$zOCLC224254918$zOCLC882239529$zOCLC922980225
 ----
-
-
 
 == main id
 The main/default overlay match point in your system. Tells script which field/subfield to edit if you are adding id affix or cleaning the ids. 
