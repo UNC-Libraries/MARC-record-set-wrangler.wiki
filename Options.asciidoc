@@ -236,7 +236,6 @@ OR
 [source,yaml]
 ----
 institution: 
-  show combined config: false
   main id: '001'
   merge id: '019a'
 workflows:
