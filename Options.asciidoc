@@ -127,6 +127,19 @@ workflows:
 =035  \\$a(OCoLC)55796742$zOCLC224254918$zOCLC882239529$zOCLC922980225
 ----
 
+== format flag MARC spec
+Specifies exactly what MARC field(s) should be added to indicate the record format.
+
+Option type::
+    list
+Dependencies::
+    Required by;;
+        `write format flag to recs:true`
+
+*Format/examples*
+
+See https://github.com/UNC-Libraries/MARC-record-set-wrangler/wiki/Options#write-format-flag-to-recs[example under `write format flag to recs`].
+
 == id affix value
 Option type::
     simple value (exception to the config combination rules for this type --- augments rather than replaces parent config values)
