@@ -415,3 +415,49 @@ collections:
 =001  55796742wcmSPR
 =019  \\$a224254918wcmSPR$a882239529wcmSPR$a922980225wcmSPR
 ----
+
+== write format flag to recs
+If true, will add a field (specified in `format flag MARC spec`) indicating the format of the resource described by each record.
+
+The format is determined by the https://github.com/rsinger/enhanced-marc[enhanced-marc ruby gem], which analyzes LDR and other fixed field values to determine the format described by the record.
+
+For now, the format values output are hard-coded to meet UNC Chapel Hill-specific needs. 
+
+Option type::
+    boolean
+Dependencies::
+    Requires;;
+        _affix type_ - needs to know whether to add prefix or suffix
+    Requires;;
+        _id affix value_ - needs to know what affix to add
+
+*Format/examples*
+
+''''
+*Add prefix to 001s*
+
+[source,yaml]
+----
+---
+institution: 
+  main id: '001'
+workflows:
+  WCM:
+    use id affix: true
+    affix type: 'prefix'
+    id affix value: 'wcm'
+----
+
+*Input:*
+
+[source,marc]
+----
+=001  55796742
+----
+
+*Output:*
+
+[source,marc]
+----
+=001  wcm55796742
+----
