@@ -427,37 +427,36 @@ Option type::
     boolean
 Dependencies::
     Requires;;
-        _affix type_ - needs to know whether to add prefix or suffix
-    Requires;;
-        _id affix value_ - needs to know what affix to add
+        `format flag MARC spec` - needs to know what MARC field to write the format into
 
 *Format/examples*
 
 ''''
-*Add prefix to 001s*
+*Write format flag to records*
 
 [source,yaml]
 ----
 ---
 institution: 
-  main id: '001'
+  format flag MARC spec:
+    - tag: '990'
+      i1: '8'
+      i2: '9'
+      subfields:
+        - delimiter: 'a'
+          value: '[FORMAT]'
 workflows:
   WCM:
-    use id affix: true
-    affix type: 'prefix'
-    id affix value: 'wcm'
+    write format flag to recs: true
 ----
 
 *Input:*
 
-[source,marc]
-----
-=001  55796742
-----
+_MARC record describing ebook_
 
 *Output:*
 
 [source,marc]
 ----
-=001  wcm55796742
+=990  89$aBK:ebook
 ----
