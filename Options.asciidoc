@@ -417,17 +417,26 @@ collections:
 ----
 
 == write format flag to recs
+
+[WARNING]
+====
+This option was quickly added to meet UNC-specific e-resource MARC processing needs. Its behavior is not currently configurable to do anything different than exactly what we need it to do. Eventually I want to improve this and make it more customizable, but it's relatively low on the priority list. 
+====
+
 If true, will add a field (specified in `format flag MARC spec`) indicating the format of the resource described by each record.
 
-The format is determined by the https://github.com/rsinger/enhanced-marc[enhanced-marc ruby gem], which analyzes LDR and other fixed field values to determine the format described by the record.
+The format is determined by the https://github.com/rsinger/enhanced-marc[enhanced-marc ruby gem], which analyzes LDR and other fixed field values to determine the format described by the record, plus some custom logic I wrote in. 
 
-For now, the format values output are hard-coded to meet UNC Chapel Hill-specific needs. 
+For now, the format values output are hard-coded to meet UNC Chapel Hill-specific needs, and assumes online-ness will be checked for via setting `warn about non-e-resource records` to `true`.
 
 Option type::
     boolean
 Dependencies::
     Requires;;
         `format flag MARC spec` - needs to know what MARC field to write the format into
+
+    Requires (not a hard requirement, but you should set it to true);;
+        `warn about non-e-resource records` - The logic to set format currently assumes that all records being passed through represent e-resources. If you are not checking that this is true via this option, you can expect the format flags written to the records to be incorrect in non-e records. 
 
 *Format/examples*
 
