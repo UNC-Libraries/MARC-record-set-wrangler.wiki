@@ -1,7 +1,7 @@
 # Requirements
 If you don't have them already, you'll need to install: 
 - **Ruby**
-  - **compatible ruby versions:** 2.7
+  - **compatible ruby versions:** 2.5, 2.6, 2.7
   - Windows installer: <https://rubyinstaller.org/about/>
   - Ruby installation documentation: <https://www.ruby-lang.org/en/documentation/installation/>
 - **Required gems** ([guide to installing gems](https://guides.rubygems.org/rubygems-basics/)):
