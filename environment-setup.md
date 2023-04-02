@@ -1,8 +1,14 @@
 # Requirements
 If you don't have them already, you'll need to install: 
-- Ruby
-- Ruby gem: marc
-- Ruby gem: highline
+- **Ruby**
+  - **compatible ruby versions:** 2.7
+  - Windows installer: <https://rubyinstaller.org/about/>
+  - Ruby installation documentation: <https://www.ruby-lang.org/en/documentation/installation/>
+- **Required gems** ([guide to installing gems](https://guides.rubygems.org/rubygems-basics/)):
+  - marc
+  - highline
+  - enhanced_marc
+  - unf_ext
 
 # Install
 - Clone or download zip file from project home page
